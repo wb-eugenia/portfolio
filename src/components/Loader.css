@@ -1,0 +1,201 @@
+.loader {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: #000000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 9999;
+  overflow: hidden;
+}
+
+/* Animated background gradient */
+.loader-bg-gradient {
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: radial-gradient(
+    ellipse 60% 60% at 50% 50%,
+    rgba(120, 80, 200, 0.15) 0%,
+    rgba(80, 120, 200, 0.1) 30%,
+    transparent 70%
+  );
+  background-size: 200% 200%;
+  pointer-events: none;
+  filter: blur(60px);
+}
+
+/* Particles */
+.particles-container {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.particle {
+  position: absolute;
+  width: 4px;
+  height: 4px;
+  background: rgba(255, 255, 255, 0.6);
+  border-radius: 50%;
+  top: 50%;
+  left: 50%;
+  box-shadow: 0 0 10px rgba(255, 255, 255, 0.5);
+}
+
+.loader-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 32px;
+  position: relative;
+  z-index: 1;
+}
+
+/* Logo */
+.loader-logo {
+  position: relative;
+  color: #f5f5f7;
+  margin-bottom: 8px;
+}
+
+.logo-glow {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 120px;
+  height: 120px;
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.3) 0%, transparent 70%);
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+/* Brand name */
+.loader-brand {
+  font-size: 20px;
+  font-weight: 500;
+  letter-spacing: 0.05em;
+  color: rgba(255, 255, 255, 0.8);
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', sans-serif;
+}
+
+/* Progress section */
+.loader-progress-section {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  margin-top: 8px;
+  width: 280px;
+}
+
+.loader-bar-container {
+  width: 100%;
+  height: 2px;
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 1px;
+  overflow: hidden;
+  position: relative;
+}
+
+.loader-bar {
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, 
+    #f5f5f7 0%, 
+    #a78bfa 50%, 
+    #f5f5f7 100%
+  );
+  background-size: 200% 100%;
+  transform-origin: left;
+  border-radius: 1px;
+  box-shadow: 0 0 10px rgba(245, 245, 247, 0.5);
+}
+
+.loader-bar-shine {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 30%;
+  height: 100%;
+  background: linear-gradient(90deg, 
+    transparent 0%, 
+    rgba(255, 255, 255, 0.6) 50%, 
+    transparent 100%
+  );
+  transform: skewX(-20deg);
+}
+
+.loader-percentage {
+  font-size: 14px;
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.6);
+  font-family: 'SF Mono', monospace;
+  letter-spacing: 0.05em;
+  min-width: 50px;
+  text-align: center;
+}
+
+.loader-text {
+  font-size: 12px;
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.4);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  margin-top: 8px;
+}
+
+/* Fade out overlay */
+.loader-fade-out {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: #000000;
+  z-index: 10;
+}
+
+/* Responsive */
+@media (max-width: 734px) {
+  .loader-content {
+    gap: 24px;
+  }
+
+  .loader-logo {
+    transform: scale(0.8);
+  }
+
+  .logo-glow {
+    width: 100px;
+    height: 100px;
+  }
+
+  .loader-brand {
+    font-size: 18px;
+  }
+
+  .loader-progress-section {
+    width: 220px;
+  }
+}
+
+/* Smooth transitions */
+.loader-bar,
+.loader-percentage {
+  will-change: transform, opacity;
+}
+
+/* Performance optimization */
+.loader {
+  backface-visibility: hidden;
+  perspective: 1000px;
+}

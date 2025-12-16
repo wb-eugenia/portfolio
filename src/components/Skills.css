@@ -1,0 +1,154 @@
+.skills {
+  padding: 180px 0;
+  background: #000000;
+  background-image: 
+    linear-gradient(rgba(255, 255, 255, 0.1) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.1) 1px, transparent 1px);
+  background-size: 50px 50px;
+  overflow: hidden;
+  position: relative;
+  z-index: 1;
+}
+
+.skills-content {
+  text-align: center;
+  margin-bottom: 80px;
+}
+
+.section-eyebrow {
+  font-size: 17px;
+  font-weight: 400;
+  letter-spacing: 0.02em;
+  color: rgba(255, 255, 255, 0.6);
+  margin-bottom: 20px;
+  display: block;
+}
+
+.skills-headline {
+  font-size: clamp(36px, 6vw, 64px);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  color: #ffffff;
+  line-height: 1.1;
+}
+
+.skills-slider-container {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  padding: 20px 0;
+  mask-image: linear-gradient(
+    to right,
+    transparent,
+    black 5%,
+    black 95%,
+    transparent
+  );
+  -webkit-mask-image: linear-gradient(
+    to right,
+    transparent,
+    black 5%,
+    black 95%,
+    transparent
+  );
+}
+
+.skills-slider {
+  display: flex;
+  gap: 60px;
+  width: fit-content;
+  padding: 0 40px;
+  will-change: transform;
+}
+
+.skill-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  min-width: 120px;
+  cursor: pointer;
+  position: relative;
+  z-index: 1;
+  transform-origin: center;
+}
+
+.skill-item:hover {
+  z-index: 10;
+}
+
+.skill-logo {
+  width: 80px;
+  height: 80px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 16px;
+  padding: 16px;
+  transition: all 0.3s ease;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.skill-item:hover .skill-logo {
+  background: rgba(255, 255, 255, 0.1);
+  border-color: rgba(255, 255, 255, 0.2);
+  box-shadow: 0 8px 32px rgba(255, 255, 255, 0.1);
+}
+
+.skill-logo img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  opacity: 0.8;
+  transition: opacity 0.3s ease;
+  /* Remove filter for colored logos - they should display in their original colors */
+}
+
+.skill-item:hover .skill-logo img {
+  opacity: 1;
+}
+
+.skill-fallback {
+  font-size: 12px;
+  font-weight: 600;
+  color: #ffffff;
+  text-align: center;
+}
+
+.skill-name {
+  font-size: 14px;
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.6);
+  text-align: center;
+  transition: color 0.3s ease;
+}
+
+.skill-item:hover .skill-name {
+  color: #ffffff;
+}
+
+@media (max-width: 734px) {
+  .skills {
+    padding: 100px 0;
+  }
+
+  .skills-content {
+    margin-bottom: 60px;
+  }
+
+  .skills-slider {
+    gap: 40px;
+    padding: 0 20px;
+  }
+
+  .skill-item {
+    min-width: 100px;
+  }
+
+  .skill-logo {
+    width: 60px;
+    height: 60px;
+    padding: 12px;
+  }
+}
