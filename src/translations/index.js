@@ -14,10 +14,16 @@ export const translations = {
       viewProject: 'Voir les projets'
     },
     work: {
+      title: 'Mes Projets',
+      subtitle: 'Une vitrine de mon travail récent, présentant des applications full-stack avec des designs UI/UX modernes et des systèmes backend robustes.',
       featured: 'Projets en Vedette',
       allWork: 'Tous les Projets',
       clickToExpand: 'Cliquez pour agrandir',
-      viewProject: 'Voir le projet'
+      viewProject: 'Voir le projet',
+      viewAll: 'Voir tous les projets',
+      showLess: 'Afficher moins',
+      currentlyWorkingOn: 'En cours',
+      viewDetails: 'Voir les détails'
     },
     about: {
       eyebrow: 'À propos',
@@ -68,6 +74,17 @@ export const translations = {
       projects: 'Projets Livrés',
       satisfaction: 'Satisfaction Client',
       experience: 'Années d\'Expérience'
+    },
+    skills: {
+      eyebrow: 'Technologies & Outils',
+      headline: 'Ce que je maîtrise'
+    },
+    intro: {
+      stats: {
+        projects: 'Projets & Business',
+        revenue: 'CA Généré (Annuel)',
+        experience: 'Années d\'Entrepreneuriat'
+      }
     }
   },
   en: {
