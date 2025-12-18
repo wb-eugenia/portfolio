@@ -11,7 +11,12 @@ export const translations = {
       eyebrow: 'Création d\'expériences numériques compétitives',
       title: 'À l\'intérieur du Portfolio',
       description: 'Je suis un jeune entrepreneur passionné par le développement créatif et l\'automatisation. Je transforme les idées audacieuses en solutions numériques qui ont un impact réel, en construisant des plateformes, des sites web et des produits qui comptent.',
-      viewProject: 'Voir les projets'
+      viewProject: 'Voir les projets',
+      stats: {
+        projects: 'Projets & Business',
+        revenue: 'CA Généré (Annuel)',
+        experience: 'Années d\'Entrepreneuriat'
+      }
     },
     work: {
       title: 'Mes Projets',
@@ -78,13 +83,6 @@ export const translations = {
     skills: {
       eyebrow: 'Technologies & Outils',
       headline: 'Ce que je maîtrise'
-    },
-    intro: {
-      stats: {
-        projects: 'Projets & Business',
-        revenue: 'CA Généré (Annuel)',
-        experience: 'Années d\'Entrepreneuriat'
-      }
     }
   },
   en: {
@@ -99,13 +97,24 @@ export const translations = {
       eyebrow: 'Crafting competitive digital experiences',
       title: 'Inside the Portfolio',
       description: 'I\'m a young entrepreneur passionate about creative development and automation. I transform bold ideas into digital solutions that make a real impact, building platforms, websites, and products that matter.',
-      viewProject: 'View projects'
+      viewProject: 'View projects',
+      stats: {
+        projects: 'Projects & Business',
+        revenue: 'Annual Revenue Generated',
+        experience: 'Years of Entrepreneurship'
+      }
     },
     work: {
+      title: 'My Projects',
+      subtitle: 'A showcase of my recent work, featuring full-stack applications with modern UI/UX designs and robust backend systems.',
       featured: 'Featured Work',
       allWork: 'All Work',
       clickToExpand: 'Click to expand',
-      viewProject: 'View project'
+      viewProject: 'View project',
+      viewAll: 'View all projects',
+      showLess: 'Show less',
+      currentlyWorkingOn: 'Currently Working On',
+      viewDetails: 'View Details'
     },
     about: {
       eyebrow: 'About',
@@ -156,6 +165,10 @@ export const translations = {
       projects: 'Projects Delivered',
       satisfaction: 'Client Satisfaction',
       experience: 'Years Experience'
+    },
+    skills: {
+      eyebrow: 'Technologies & Tools',
+      headline: 'What I master'
     }
   }
 }

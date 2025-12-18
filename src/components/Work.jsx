@@ -1,10 +1,12 @@
 import React, { useRef, useState } from 'react'
 import { motion, useScroll, useTransform, useInView, AnimatePresence } from 'framer-motion'
 import { useAnalytics } from '../hooks/useAnalytics'
+import { useLanguage } from '../contexts/LanguageContext'
 import './Work.css'
 
 // Project Card Component
-const ProjectCard = ({ project, index, onClick, isNew = false }) => {
+const ProjectCard = ({ project, index, onClick }) => {
+  const { t } = useLanguage()
   const ref = useRef(null)
   const isInView = useInView(ref, { once: true, margin: '-100px' })
   const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
@@ -19,11 +21,10 @@ const ProjectCard = ({ project, index, onClick, isNew = false }) => {
       initial={prefersReducedMotion ? false : { opacity: 0, y: 60 }}
       animate={prefersReducedMotion ? false : (isInView ? { opacity: 1, y: 0 } : {})}
       transition={prefersReducedMotion ? { duration: 0 } : { 
-        duration: 0.8, 
-        delay: isNew ? index * 0.1 : index * 0.15,
+        duration: 0.6, 
+        delay: index * 0.1,
         ease: [0.25, 0.1, 0.25, 1]
       }}
-      layout
       onClick={() => onClick(project)}
       onKeyDown={(e) => {
         if (e.key === 'Enter' || e.key === ' ') {
@@ -33,10 +34,10 @@ const ProjectCard = ({ project, index, onClick, isNew = false }) => {
       }}
     >
       {project.currentlyWorkingOn && (
-        <div className="project-working-badge" aria-label="Projet en cours">Currently Working On</div>
+        <div className="project-working-badge" aria-label={t.work.currentlyWorkingOn}>{t.work.currentlyWorkingOn}</div>
       )}
       {project.featured && !project.currentlyWorkingOn && (
-        <div className="project-featured-badge" aria-label="Projet mis en avant">Featured</div>
+        <div className="project-featured-badge" aria-label={t.work.featured}>{t.work.featured}</div>
       )}
       
       <div className="project-card-content">
@@ -64,7 +65,7 @@ const ProjectCard = ({ project, index, onClick, isNew = false }) => {
               onClick(project)
             }}
           >
-            View Details
+            {t.work.viewDetails}
             <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
               <path d="M6 4l4 4-4 4" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
             </svg>
@@ -93,6 +94,7 @@ const ProjectCard = ({ project, index, onClick, isNew = false }) => {
 
 // Expanded Project Modal
 const ProjectExpanded = ({ project, onClose }) => {
+  const { t } = useLanguage()
   return (
     <motion.div 
       className="project-expanded-overlay"
@@ -119,7 +121,7 @@ const ProjectExpanded = ({ project, onClose }) => {
                 animate={{ opacity: 1, scale: 1 }}
                 transition={{ duration: 0.4, delay: 0.1 }}
               >
-                Featured Project
+                {t.work.featured}
               </motion.span>
             )}
             <motion.h2 
@@ -241,6 +243,7 @@ const ProjectExpanded = ({ project, onClose }) => {
 }
 
 const Work = ({ onProjectOpen, onProjectClose }) => {
+  const { t, language } = useLanguage()
   const [selectedProject, setSelectedProject] = useState(null)
   const [showAllProjects, setShowAllProjects] = useState(false)
   const headerRef = useRef(null)
@@ -694,13 +697,115 @@ const Work = ({ onProjectOpen, onProjectClose }) => {
       demoUrl: 'https://eugenia-challenge.pages.dev',
       githubUrl: null,
       featured: false
+    },
+    {
+      id: 23,
+      title: 'Analyse de Rentabilité - Fournitures de Bureau',
+      description: 'Analyse de la Rentabilité & Efficacité des Remises',
+      fullDescription: 'Analyse approfondie de la rentabilité pour une société de fournitures de bureau / e-commerce préoccupée par l\'érosion de sa marge et les coûts logistiques. L\'objectif principal était de répondre à la question : "Les remises que nous accordons sont-elles profitables ou destructrices de valeur ?". Réalisation d\'un dashboard Looker Studio permettant d\'analyser l\'efficacité de la politique de remises, l\'impact sur les marges, et l\'optimisation des coûts logistiques pour identifier les opportunités d\'amélioration de la rentabilité globale.',
+      tags: ['Looker Studio', 'Analytics', 'E-commerce', 'Business Intelligence', 'Data Analysis'],
+      icon: (
+        <svg width="48" height="48" viewBox="0 0 48 48" fill="none">
+          <rect x="8" y="8" width="32" height="32" rx="8" fill="#4285f4" opacity="0.2"/>
+          <rect x="14" y="14" width="20" height="20" rx="2" stroke="#4285f4" strokeWidth="2"/>
+          <path d="M18 20h12M18 24h8M18 28h12" stroke="#4285f4" strokeWidth="2" strokeLinecap="round"/>
+          <circle cx="24" cy="18" r="1.5" fill="#4285f4"/>
+        </svg>
+      ),
+      theme: 'light',
+      gradient: 'linear-gradient(135deg, #4285f4 0%, #1a73e8 100%)',
+      deviceType: 'laptop',
+      screenBg: 'linear-gradient(180deg, #f5f5f5 0%, #e0e0e0 100%)',
+      mockupText: '',
+      technicalDetails: [
+        'Création d\'un dashboard Looker Studio pour analyse de rentabilité',
+        'Analyse de l\'efficacité de la politique de remises',
+        'Évaluation de l\'impact des remises sur les marges',
+        'Analyse des coûts logistiques et leur impact sur la rentabilité',
+        'Identification des opportunités d\'optimisation'
+      ],
+      challenges: 'Analyser la rentabilité d\'une entreprise de fournitures de bureau en identifiant si les remises accordées sont profitables ou destructrices de valeur, tout en tenant compte de l\'érosion des marges et des coûts logistiques, pour fournir des insights actionnables permettant d\'optimiser la politique de remises et améliorer la rentabilité globale.',
+      demoUrl: 'https://lookerstudio.google.com/reporting/abf4dace-1fab-4bde-8318-5dd04fffb287',
+      githubUrl: null,
+      featured: false
+    },
+    {
+      id: 24,
+      title: 'Analyse de Comportement - GA4 Merch Shop',
+      description: 'Analyse Mobile vs Desktop & Performance Utilisateurs',
+      fullDescription: 'Analyse approfondie du comportement et des performances des utilisateurs selon le type d\'appareil pour un GA4 Merch Shop. Projet réalisé en groupe (Corentin, Bruno, Walid) avec pour objectif de comparer le comportement et les performances des utilisateurs selon le type d\'appareil pour des recommandations UX ou marketing. Dashboard Looker Studio incluant : taux de conversion par appareil (Mobile, Desktop, Tablet), répartition du revenu par catégorie d\'appareil, comparaison de l\'engagement (temps d\'engagement moyen et nombre de pages vues par session), et évolution de la part de trafic entre Mobile et Desktop sur la période analysée.',
+      tags: ['Looker Studio', 'Google Analytics 4', 'UX Analysis', 'Data Analysis', 'Mobile vs Desktop'],
+      icon: (
+        <svg width="48" height="48" viewBox="0 0 48 48" fill="none">
+          <rect x="8" y="8" width="32" height="32" rx="8" fill="#34a853" opacity="0.2"/>
+          <rect x="12" y="12" width="24" height="24" rx="4" stroke="#34a853" strokeWidth="2"/>
+          <path d="M18 20h12M18 24h10M18 28h12" stroke="#34a853" strokeWidth="2" strokeLinecap="round"/>
+          <circle cx="20" cy="18" r="1.5" fill="#34a853"/>
+          <circle cx="28" cy="18" r="1.5" fill="#34a853"/>
+        </svg>
+      ),
+      theme: 'light',
+      gradient: 'linear-gradient(135deg, #34a853 0%, #2d8f47 100%)',
+      deviceType: 'laptop',
+      screenBg: 'linear-gradient(180deg, #f5f5f5 0%, #e0e0e0 100%)',
+      mockupText: '',
+      technicalDetails: [
+        'Dashboard Looker Studio connecté à Google Analytics 4',
+        'Analyse du taux de conversion par appareil (Mobile, Desktop, Tablet)',
+        'Répartition du revenu par catégorie d\'appareil',
+        'Comparaison de l\'engagement (temps moyen et pages vues par session)',
+        'Analyse des tendances de trafic Mobile vs Desktop'
+      ],
+      challenges: 'Comparer efficacement le comportement et les performances des utilisateurs selon le type d\'appareil pour un GA4 Merch Shop, en analysant les taux de conversion, la répartition du revenu, l\'engagement et les tendances de trafic, afin de fournir des recommandations UX et marketing actionnables pour optimiser l\'expérience utilisateur selon le type d\'appareil.',
+      demoUrl: 'https://lookerstudio.google.com/reporting/9af93a97-5763-4a00-a04e-1279285261e3',
+      githubUrl: null,
+      featured: false
+    },
+    {
+      id: 25,
+      title: 'Analyse de Gravité des Accidents de Véhicules',
+      description: 'Analyse des Caractéristiques & Dynamique des Collisions',
+      fullDescription: 'Analyse approfondie des facteurs déterminant la gravité des accidents de véhicules. Projet d\'analyse de données visant à répondre à la question : "Comment les caractéristiques des véhicules et la dynamique des collisions déterminent-elles la gravité des accidents ?". Utilisation de Google Sheets pour l\'analyse et la visualisation des données, incluant l\'analyse des corrélations entre les caractéristiques des véhicules (type, âge, taille), les conditions de collision (vitesse, angle, type de collision), et la gravité des accidents (blessures, décès, dommages matériels). Présentation des résultats et insights via Canva.',
+      tags: ['Google Sheets', 'Data Analysis', 'Statistics', 'Data Visualization', 'Accident Analysis'],
+      icon: (
+        <svg width="48" height="48" viewBox="0 0 48 48" fill="none">
+          <rect x="8" y="8" width="32" height="32" rx="8" fill="#ea4335" opacity="0.2"/>
+          <rect x="12" y="12" width="24" height="24" rx="4" stroke="#ea4335" strokeWidth="2"/>
+          <path d="M18 18h12M18 22h10M18 26h12" stroke="#ea4335" strokeWidth="2" strokeLinecap="round"/>
+          <circle cx="20" cy="16" r="1.5" fill="#ea4335"/>
+          <circle cx="28" cy="16" r="1.5" fill="#ea4335"/>
+          <path d="M16 30l8-4 8 4" stroke="#ea4335" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+        </svg>
+      ),
+      theme: 'light',
+      gradient: 'linear-gradient(135deg, #ea4335 0%, #c5221f 100%)',
+      deviceType: 'laptop',
+      screenBg: 'linear-gradient(180deg, #f5f5f5 0%, #e0e0e0 100%)',
+      mockupText: '',
+      technicalDetails: [
+        'Analyse de données d\'accidents de véhicules avec Google Sheets',
+        'Analyse des corrélations entre caractéristiques des véhicules et gravité',
+        'Étude de la dynamique des collisions (vitesse, angle, type)',
+        'Visualisation des données et création de graphiques',
+        'Présentation des résultats et insights via Canva'
+      ],
+      challenges: 'Analyser les facteurs déterminants de la gravité des accidents de véhicules en identifiant les corrélations entre les caractéristiques des véhicules (type, âge, taille), la dynamique des collisions (vitesse, angle, type de collision), et la gravité des accidents (blessures, décès, dommages matériels), pour fournir des insights actionnables permettant de mieux comprendre les risques et potentiellement améliorer la sécurité routière.',
+      demoUrl: 'https://www.canva.com/design/DAG4ZHdES7M/6MGgt9qtPJU68CVw8hvn4A/view?utm_content=DAG4ZHdES7M&utm_campaign=designshare&utm_medium=link2&utm_source=uniquelinks&utlId=h1c2d73bfbf',
+      githubUrl: null,
+      featured: false
     }
   ]
 
-  const workingOnProjects = allProjects.filter(p => p.currentlyWorkingOn)
-  const otherProjects = allProjects.filter(p => !p.currentlyWorkingOn)
-  const displayedProjects = showAllProjects ? allProjects : workingOnProjects
-  const remainingCount = allProjects.length - workingOnProjects.length
+  // Trier les projets pour que les "Currently Working On" soient toujours en haut
+  const sortedProjects = [...allProjects].sort((a, b) => {
+    if (a.currentlyWorkingOn && !b.currentlyWorkingOn) return -1
+    if (!a.currentlyWorkingOn && b.currentlyWorkingOn) return 1
+    return 0
+  })
+  
+  const workingOnProjects = sortedProjects.filter(p => p.currentlyWorkingOn)
+  const displayedProjects = showAllProjects ? sortedProjects : workingOnProjects
+  const remainingCount = sortedProjects.length - workingOnProjects.length
 
   const handleCardClick = (project) => {
     setSelectedProject(project)
@@ -730,27 +835,24 @@ const Work = ({ onProjectOpen, onProjectClose }) => {
             transition={{ duration: 0.8 }}
           >
             <h2 className="work-title">
-              My Projects
+              {t.work.title}
               <span className="title-underline"></span>
             </h2>
             <p className="work-subtitle">
-              A showcase of my recent work, featuring full-stack applications with modern UI/UX designs and robust backend systems.
+              {t.work.subtitle}
             </p>
           </motion.div>
         </motion.header>
 
         <div className="work-grid">
-          <AnimatePresence mode="popLayout">
-            {displayedProjects.map((project, index) => (
-              <ProjectCard 
-                key={project.id} 
-                project={project} 
-                index={index}
-                onClick={handleCardClick}
-                isNew={showAllProjects && !project.currentlyWorkingOn}
-              />
-            ))}
-          </AnimatePresence>
+          {displayedProjects.map((project, index) => (
+            <ProjectCard 
+              key={project.id} 
+              project={project} 
+              index={index}
+              onClick={handleCardClick}
+            />
+          ))}
         </div>
 
         <motion.div
@@ -776,7 +878,7 @@ const Work = ({ onProjectOpen, onProjectClose }) => {
               >
                 <path d="M5 7.5l5 5 5-5" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
               </svg>
-              View All Projects ({remainingCount} more)
+              {t.work.viewAll} ({remainingCount} {language === 'fr' ? 'de plus' : 'more'})
             </motion.button>
           ) : (
             <motion.button 
@@ -794,7 +896,7 @@ const Work = ({ onProjectOpen, onProjectClose }) => {
               >
                 <path d="M5 7.5l5 5 5-5" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
               </svg>
-              Show Less
+              {t.work.showLess}
             </motion.button>
           )}
         </motion.div>

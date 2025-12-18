@@ -1,5 +1,6 @@
 import React, { useRef } from 'react'
 import { motion, useScroll, useTransform, useInView } from 'framer-motion'
+import { useLanguage } from '../contexts/LanguageContext'
 import './About.css'
 
 // Character by character reveal
@@ -30,6 +31,7 @@ const CharacterReveal = ({ text, className, delay = 0 }) => {
 }
 
 const About = () => {
+  const { t } = useLanguage()
   const containerRef = useRef(null)
   const { scrollYProgress } = useScroll({
     target: containerRef,
@@ -57,14 +59,14 @@ const About = () => {
             viewport={{ once: true }}
             transition={{ duration: 0.6 }}
           >
-            À propos
+            {t.about.eyebrow}
           </motion.p>
 
           {/* Main text with character reveal */}
           <div ref={textRef} className="about-text">
             <p className="about-headline">
               <CharacterReveal 
-                text="Je suis un jeune entrepreneur, développeur créatif et spécialiste en automatisation passionné par la création de solutions innovantes."
+                text={t.about.headline}
                 delay={0}
               />
             </p>
@@ -75,11 +77,7 @@ const About = () => {
               animate={isTextInView ? { opacity: 1, y: 0 } : {}}
               transition={{ duration: 0.8, delay: 1.5 }}
             >
-              Avec une expertise en automatisation de workflows, développement e-commerce, technologie blockchain 
-              et plateformes SaaS, je donne vie aux idées grâce au code et à la créativité. Des workflows d'automatisation n8n 
-              aux boutiques Shopify, des plateformes crypto aux systèmes éducatifs, je me consacre à 
-              créer des solutions qui ont un impact réel. Chaque projet est une opportunité de repousser les limites 
-              et d'offrir l'excellence.
+              {t.about.description}
             </motion.p>
           </div>
 
@@ -97,7 +95,7 @@ const About = () => {
               whileHover={{ scale: 1.02 }}
               whileTap={{ scale: 0.98 }}
             >
-              Découvrir Mon Travail
+              {t.about.cta}
             </motion.a>
           </motion.div>
         </motion.div>

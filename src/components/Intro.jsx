@@ -1,5 +1,6 @@
 import React, { useRef } from 'react'
 import { motion, useScroll, useTransform, useSpring, useInView } from 'framer-motion'
+import { useLanguage } from '../contexts/LanguageContext'
 import './Intro.css'
 
 // Animated counter component
@@ -49,6 +50,7 @@ const RevealText = ({ children, delay = 0 }) => {
 }
 
 const Intro = () => {
+  const { t } = useLanguage()
   const containerRef = useRef(null)
   const prefersReducedMotion = typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches
   
@@ -83,15 +85,17 @@ const Intro = () => {
             viewport={{ once: true, margin: '-100px' }}
             transition={prefersReducedMotion ? { duration: 0 } : { duration: 0.6 }}
           >
-            Création d'expériences numériques compétitives
+            {t.intro.eyebrow}
           </motion.p>
 
           {/* Main headline with word-by-word reveal */}
           <h2 className="intro-headline">
             <span className="headline-line">
-              <RevealText>À</RevealText>{' '}
-              <RevealText delay={0.1}>l'intérieur</RevealText>{' '}
-              <RevealText delay={0.2}>du Portfolio</RevealText>
+              {t.intro.title.split(' ').map((word, i) => (
+                <React.Fragment key={i}>
+                  <RevealText delay={i * 0.1}>{word}</RevealText>{' '}
+                </React.Fragment>
+              ))}
             </span>
           </h2>
 
@@ -103,9 +107,7 @@ const Intro = () => {
               viewport={{ once: true, margin: '-50px' }}
               transition={{ duration: 0.8, delay: 0.3 }}
             >
-              Je suis un jeune entrepreneur passionné par le développement créatif et l'automatisation. 
-              Je transforme les idées audacieuses en solutions numériques qui ont un impact réel, 
-              en construisant des plateformes, des sites web et des produits qui comptent.
+              {t.intro.description}
             </motion.p>
           </div>
 
@@ -122,7 +124,7 @@ const Intro = () => {
               className="btn-arrow"
               whileHover={{ x: 10 }}
             >
-              Voir les projets
+              {t.intro.viewProject}
               <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
                 <path d="M5 12h14M12 5l7 7-7 7" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
               </svg>
@@ -142,19 +144,19 @@ const Intro = () => {
             <span className="stat-number">
               <AnimatedCounter value="20" suffix="+" />
             </span>
-            <span className="stat-label">Projets & Business</span>
+            <span className="stat-label">{t.intro.stats.projects}</span>
           </div>
           <div className="stat-item">
             <span className="stat-number">
               <AnimatedCounter value="100" suffix="k€" />
             </span>
-            <span className="stat-label">CA Généré (Annuel)</span>
+            <span className="stat-label">{t.intro.stats.revenue}</span>
           </div>
           <div className="stat-item">
             <span className="stat-number">
               <AnimatedCounter value="10" suffix="+" />
             </span>
-            <span className="stat-label">Années d'Entrepreneuriat</span>
+            <span className="stat-label">{t.intro.stats.experience}</span>
           </div>
         </motion.div>
       </div>

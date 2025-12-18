@@ -1,8 +1,10 @@
 import React, { useRef, useState, useEffect } from 'react'
 import { motion, useInView, useScroll, useTransform } from 'framer-motion'
+import { useLanguage } from '../contexts/LanguageContext'
 import './Footer.css'
 
 const Footer = () => {
+  const { t } = useLanguage()
   const [currentTime, setCurrentTime] = useState('')
   const footerRef = useRef(null)
   const isInView = useInView(footerRef, { once: true, margin: '-50px' })
@@ -131,7 +133,7 @@ const Footer = () => {
               whileHover={{ scale: 1.02 }}
               whileTap={{ scale: 0.98 }}
             >
-              Me Contacter
+              {t.footer.contactMe}
               <span className="cta-dot"></span>
             </motion.a>
             
@@ -141,10 +143,10 @@ const Footer = () => {
             </div>
 
             <div className="footer-contact-info">
-              <p>Parlez-moi de votre projet.<br />Collaborons ensemble.</p>
+              <p>{t.footer.tellMe.split('\n').map((line, i) => <React.Fragment key={i}>{line}{i === 0 && <br />}</React.Fragment>)}</p>
               <div className="contact-links">
                 <a href="tel:+33763130545">07 63 13 05 45</a>
-                <a href="mailto:walid.bouzidane@gmail.com">M'écrire</a>
+                <a href="mailto:walid.bouzidane@gmail.com">{t.footer.writeMe}</a>
                 {/* Newsletter removed for now */}
               </div>
             </div>

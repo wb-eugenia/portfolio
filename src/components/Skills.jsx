@@ -1,5 +1,6 @@
 import React, { useRef, useState, useEffect } from 'react'
 import { motion, useInView } from 'framer-motion'
+import { useLanguage } from '../contexts/LanguageContext'
 import './Skills.css'
 
 // Import logos
@@ -10,6 +11,7 @@ import n8nLogo from '../../assets/logos/n8n-color.svg'
 import notionLogo from '../../assets/logos/notion-logo-svgrepo-com.svg'
 import javascriptLogo from '../../assets/logos/javascript-svgrepo-com.svg'
 import reactLogo from '../../assets/logos/react-svgrepo-com.svg'
+import pythonLogo from '../../assets/logos/python-svgrepo-com.svg'
 import sqlLogo from '../../assets/logos/sql-svgrepo-com.svg'
 import cryptoLogo from '../../assets/logos/crypto-prices-svgrepo-com.svg'
 import semrushLogo from '../../assets/logos/semrush.svg'
@@ -17,8 +19,11 @@ import figmaLogo from '../../assets/logos/figma-svgrepo-com.svg'
 import googleAdsLogo from '../../assets/logos/google-ads-svgrepo-com.svg'
 import lookerLogo from '../../assets/logos/looker-icon-svgrepo-com.svg'
 import seoLogo from '../../assets/logos/seo-svgrepo-com.svg'
+import cloudflareLogo from '../../assets/logos/cloudflare-svgrepo-com.svg'
+import googleSheetsLogo from '../../assets/logos/sheets-sheet-svgrepo-com.svg'
 
 const Skills = ({ isPaused = false }) => {
+  const { t } = useLanguage()
   const sectionRef = useRef(null)
   const isInView = useInView(sectionRef, { once: true, margin: '-100px' })
 
@@ -44,7 +49,7 @@ const Skills = ({ isPaused = false }) => {
     },
     {
       name: 'Python',
-      logoPath: javascriptLogo // Fallback, à remplacer par logo Python
+      logoPath: pythonLogo
     },
     {
       name: 'Vite',
@@ -65,11 +70,11 @@ const Skills = ({ isPaused = false }) => {
     },
     {
       name: 'Google Sheets',
-      logoPath: googleAnalyticsLogo // Fallback, à remplacer par logo Google Sheets
+      logoPath: googleSheetsLogo
     },
     {
       name: 'Cloudflare',
-      logoPath: googleAnalyticsLogo // Fallback, à remplacer par logo Cloudflare
+      logoPath: cloudflareLogo
     },
     // Analytics & Marketing
     {
@@ -111,8 +116,14 @@ const Skills = ({ isPaused = false }) => {
   // Calculate the width of one set of technologies for seamless looping
   const sliderRef = useRef(null)
   const [sliderWidth, setSliderWidth] = useState(0)
+  
+  // Estimate default width based on number of technologies
+  // Each item is ~120px + 60px gap = ~180px per item, plus padding
+  const estimatedWidth = technologies.length * 180 + 80
 
   useEffect(() => {
+    if (!isInView) return // Don't calculate if section is not visible
+    
     const calculateWidth = () => {
       if (sliderRef.current) {
         // Measure the actual width of one complete set
@@ -126,24 +137,69 @@ const Skills = ({ isPaused = false }) => {
             if (child) {
               const rect = child.getBoundingClientRect()
               oneSetWidth += rect.width
-              // Add gap (60px) except for the last item
+              // Add gap (60px on desktop, 40px on mobile) except for the last item
               if (i < technologies.length - 1) {
-                oneSetWidth += 60
+                const gap = window.innerWidth <= 734 ? 40 : 60
+                oneSetWidth += gap
               }
             }
           }
-          // Add padding (40px on each side)
-          oneSetWidth += 80
-          setSliderWidth(oneSetWidth)
+          // Add padding (40px on each side on desktop, 20px on mobile)
+          const padding = window.innerWidth <= 734 ? 40 : 80
+          oneSetWidth += padding
+          
+          // Only update if we got a valid width
+          if (oneSetWidth > 0) {
+            setSliderWidth(oneSetWidth)
+          }
         } else {
           // Fallback: wait a bit and recalculate
-          setTimeout(calculateWidth, 50)
+          setTimeout(calculateWidth, 100)
         }
       }
     }
 
-    // Calculate after DOM is ready
-    const timeout = setTimeout(calculateWidth, 100)
+    // Wait for images to load before calculating
+    const checkAndCalculate = () => {
+      const images = sliderRef.current?.querySelectorAll('img')
+      if (images && images.length > 0) {
+        let loadedCount = 0
+        const totalImages = images.length
+        let hasCalculated = false
+        
+        const checkAllLoaded = () => {
+          loadedCount++
+          if (loadedCount === totalImages && !hasCalculated) {
+            hasCalculated = true
+            // All images loaded, now calculate width
+            setTimeout(calculateWidth, 150)
+          }
+        }
+        
+        images.forEach((img) => {
+          if (img.complete) {
+            checkAllLoaded()
+          } else {
+            img.addEventListener('load', checkAllLoaded, { once: true })
+            img.addEventListener('error', checkAllLoaded, { once: true })
+          }
+        })
+        
+        // Fallback: calculate after max 2 seconds even if images haven't loaded
+        setTimeout(() => {
+          if (!hasCalculated) {
+            hasCalculated = true
+            calculateWidth()
+          }
+        }, 2000)
+      } else {
+        // No images or not ready yet, calculate after a delay
+        setTimeout(calculateWidth, 300)
+      }
+    }
+    
+    // Initial calculation after a short delay
+    const timeout = setTimeout(checkAndCalculate, 200)
     
     // Recalculate on window resize
     window.addEventListener('resize', calculateWidth)
@@ -152,7 +208,7 @@ const Skills = ({ isPaused = false }) => {
       clearTimeout(timeout)
       window.removeEventListener('resize', calculateWidth)
     }
-  }, [technologies.length])
+  }, [technologies.length, isInView])
 
   return (
     <section id="skills" className="skills" ref={sectionRef}>
@@ -169,7 +225,7 @@ const Skills = ({ isPaused = false }) => {
             animate={isInView ? { opacity: 1, y: 0 } : {}}
             transition={{ duration: 0.6, delay: 0.2 }}
           >
-            Technologies & Outils
+            {t.skills.eyebrow}
           </motion.p>
 
           <motion.h2
@@ -178,7 +234,7 @@ const Skills = ({ isPaused = false }) => {
             animate={isInView ? { opacity: 1, y: 0 } : {}}
             transition={{ duration: 0.6, delay: 0.3 }}
           >
-            Ce que je maîtrise
+            {t.skills.headline}
           </motion.h2>
         </motion.div>
 
@@ -190,7 +246,7 @@ const Skills = ({ isPaused = false }) => {
               isPaused
                 ? {}
                 : {
-                    x: sliderWidth > 0 ? -sliderWidth : 0
+                    x: [0, -(sliderWidth || estimatedWidth)]
                   }
             }
             transition={
